@@ -40,6 +40,29 @@ jobs:
           for crate in TMessagesProj/jni/{rust-bundle,wallet-engine,twidget/rust,twidget/client}; do
             (cd "$crate" && rustup show active-toolchain && rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android)
           done
+      - name: Compute native cache key
+        id: nkey
+        run: |
+          sub=$(git submodule status | awk '{print $1}' | sort | sha1sum | cut -d' ' -f1)
+          scripts=$(cat TMessagesProj/jni/prepare.py TMessagesProj/jni/prebuild/*.sh | sha1sum | cut -d' ' -f1)
+          echo "key=native-${sub}-${scripts}" >> "$GITHUB_OUTPUT"
+      - name: Restore native prebuilts
+        uses: actions/cache@v4
+        with:
+          path: |
+            TMessagesProj/jni/prebuild/lib
+            TMessagesProj/jni/prebuild/include
+            TMessagesProj/jni/cache_keys
+          key: ${{ steps.nkey.outputs.key }}
+      - name: Restore gradle cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-
       - name: Assemble unsigned APK
         env:
           APP_ID: ${{ secrets.APP_ID }}
