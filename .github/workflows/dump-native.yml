@@ -1,0 +1,33 @@
+name: Dump native prebuilts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dump:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Restore native prebuilts
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            TMessagesProj/jni/prebuild/lib
+            TMessagesProj/jni/prebuild/include
+            TMessagesProj/jni/cache_keys
+          key: native-dump
+          restore-keys: |
+            native-
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-prebuilts
+          path: TMessagesProj/jni/prebuild
+          if-no-files-found: error
+          retention-days: 7
