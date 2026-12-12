@@ -508,7 +508,7 @@ public class ApplicationLoader extends Application {
             final boolean unifiedPushActive = PushListenerController.isUnifiedPushActive();
             cancelLegacyKeepAliveAlarms(pendingIntentFlags);
             if (unifiedPushActive) {
-                Log.d("Fork Client", "UnifiedPush is active, skipping push service watchdog");
+                Log.d("WGram", "UnifiedPush is active, skipping push service watchdog");
                 stopPushService();
                 return;
             }
@@ -534,7 +534,7 @@ public class ApplicationLoader extends Application {
                 alarm.cancel(pendingIntent);
             }
             } catch (Throwable ignore) {
-                Log.d("Fork Client", "Failed to set intent");
+                Log.d("WGram", "Failed to set intent");
             }
         }
     }

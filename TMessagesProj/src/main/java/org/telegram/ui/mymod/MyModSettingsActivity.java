@@ -92,7 +92,7 @@ public class MyModSettingsActivity extends Activity {
 
     private void buildHeader(LinearLayout content) {
         TextView title = new TextView(this);
-        title.setText("MyMod");
+        title.setText("WGram");
         title.setTextColor(COLOR_TEXT);
         title.setTextSize(30);
         title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);

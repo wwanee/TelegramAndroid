@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!--MyMod-->
+    <!--WGram-->
     <string name="SendAsRoundVideo">Отправить видеосообщением</string>
     <string name="ExportSettings">Экспортировать настройки</string>
     <string name="ExportSettingsDone">Настройки экспортированы.</string>
@@ -32,7 +32,7 @@
     <string name="HiddenAccountsIncorrectCurrentUnlockCode">Неверный текущий код.</string>
     <string name="HiddenAccountsInvalidUnlockCode">Введите ровно 4 цифры.</string>
     <string name="HiddenAccountsNeedVisibleAccount">Хотя бы один добавленный аккаунт должен оставаться видимым.</string>
-    <string name="HiddenAccountsNeedsPasscodeOrStealthMode">Чтобы скрывать аккаунты, включите код-пароль Telegram или режим невидимки.</string>
+    <string name="HiddenAccountsNeedsPasscodeOrStealthMode">Чтобы скрывать аккаунты, включите код-пароль WGram или режим невидимки.</string>
     <string name="HiddenAccountsOnlyShowWhenSignedInAsHiddenAccount">Показывать настройки только в скрытом аккаунте</string>
     <string name="HiddenAccountsOptions">Параметры</string>
     <string name="HiddenAccountsPasscodeModeInfo">Скрытые аккаунты используют отдельный код из 4 цифр. Если включён код-пароль, ввод кода скрытого аккаунта на экране код-пароля открывает этот аккаунт на текущий сеанс.</string>
@@ -43,7 +43,7 @@
     <string name="HiddenAccountsStateVisible">Виден</string>
     <string name="HiddenAccountsStealthMode">Режим невидимки</string>
     <string name="HiddenAccountsStealthModeInfo">Режим невидимки прячет скрытые аккаунты без обычного код-пароля. Введите код скрытого аккаунта в поле поиска чатов, чтобы открыть этот аккаунт на текущий сеанс.</string>
-    <string name="HiddenAccountsStealthModeRequiresPasscodeOff">Отключите код-пароль Telegram, прежде чем включать режим невидимки.</string>
+    <string name="HiddenAccountsStealthModeRequiresPasscodeOff">Отключите код-пароль WGram, прежде чем включать режим невидимки.</string>
     <string name="HiddenAccountsUnlockCodeInfo">Отдельный код из 4 цифр для этого аккаунта. Коды скрытых аккаунтов не должны повторяться и совпадать с код-паролем.</string>
     <string name="HiddenAccountsUnlockCodeMatchesAppPasscode">Этот код совпадает с код-паролем. Выберите другой.</string>
     <string name="HiddenAccountsUnlockCodesDoNotMatch">Коды не совпадают.</string>
@@ -51,12 +51,12 @@
     <string name="AppUpdateSkipVersionMessage">Версия %1$s будет скрыта, пока не выйдет более новая.</string>
     <string name="QRLoginButton">Войти по QR-коду</string>
     <string name="QRLoginOrLoginByPhone">Или войдите по номеру телефона</string>
-    <string name="QRLoginStep1">Откройте Telegram на телефоне</string>
+    <string name="QRLoginStep1">Откройте WGram на телефоне</string>
     <string name="QRLoginStep2">Перейдите в **Настройки** > **Устройства** > **Подключить устройство**</string>
     <string name="QRLoginStep3">Наведите телефон на этот экран, чтобы подтвердить вход</string>
-    <string name="QRLoginSubtitle">Откройте Telegram на другом устройстве и отсканируйте этот QR-код, чтобы войти в аккаунт.</string>
+    <string name="QRLoginSubtitle">Откройте WGram на другом устройстве и отсканируйте этот QR-код, чтобы войти в аккаунт.</string>
     <string name="QRLoginTitle">Вход по QR-коду</string>
-    <string name="AppNameFdroid">Forkgram</string>
+    <string name="AppNameFdroid">WGram</string>
     <string name="GoToTags">Чаты GoTo: %1$s</string>
     <string name="GoToNotFound">Чат GoTo не найден для #%1$s (%2$s)</string>
     <string name="GoToAmbiguous">Тег #%1$s подходит нескольким чатам: %2$s</string>
@@ -76,14 +76,14 @@
     <string name="ForkSectionBots">Боты и браузер</string>
     <string name="ForkSectionSystem">Система и обновления</string>
     <string name="WebSocketTransport">Подключение через WebSocket</string>
-    <string name="WebSocketTransportInfo">Туннелирует трафик Telegram через зашифрованное WebSocket-соединение (WSS). Может помочь, когда обычное соединение замедляют или блокируют. Оставьте домен пустым для авто-обновляемых публичных релеев или укажите свой домен для стабильности. Публичные релеи принадлежат третьим лицам и видят ваш IP-адрес и метаданные соединения, но не содержимое сообщений. Отключите, если соединение перестало работать.</string>
+    <string name="WebSocketTransportInfo">Туннелирует трафик WGram через зашифрованное WebSocket-соединение (WSS). Может помочь, когда обычное соединение замедляют или блокируют. Оставьте домен пустым для авто-обновляемых публичных релеев или укажите свой домен для стабильности. Публичные релеи принадлежат третьим лицам и видят ваш IP-адрес и метаданные соединения, но не содержимое сообщений. Отключите, если соединение перестало работать.</string>
     <string name="WebSocketDomain">Домен WebSocket</string>
     <string name="WebSocketDomainAuto">Автоматически</string>
     <string name="SatelliteDataSaving">Экономия трафика в спутниковых сетях</string>
     <string name="SatelliteDataSavingInfo">Приостанавливает автозагрузку медиа и историй при подключении к спутниковой сети или сети с ограниченной пропускной способностью. Ручная загрузка продолжает работать. Требуется Android 15 или новее.</string>
     <string name="UnifiedPushDistributor">Дистрибьюторы UnifiedPush</string>
     <string name="UnifiedPushGateway">Шлюз UnifiedPush PUT в POST</string>
-    <string name="UnifiedPushGatewayInfo">По умолчанию адрес для уведомлений регистрируется в Telegram напрямую, без шлюза.\n\nЕсли вашей связке всё же нужен шлюз «PUT в POST», укажите его здесь или оставьте поле пустым для прямой доставки:</string>
+    <string name="UnifiedPushGatewayInfo">По умолчанию адрес для уведомлений регистрируется в WGram напрямую, без шлюза.\n\nЕсли вашей связке всё же нужен шлюз «PUT в POST», укажите его здесь или оставьте поле пустым для прямой доставки:</string>
     <string name="UnifiedPushGatewayNone">Не используется (прямая доставка)</string>
     <string name="DisableUnifiedPush">Отключить UnifiedPush</string>
     <string name="DisableUnifiedPushInfo">Уведомления будут приходить через собственное фоновое соединение приложения</string>
@@ -145,12 +145,12 @@
     <string name="DisableRecentFilesAttachmentInfo">Скрывать список недавних файлов в меню вложений.</string>
     <string name="DisableAutoplayNextVoiceInfo">Не переходить к следующему голосовому сообщению после окончания текущего.</string>
     <string name="SkipOwnVoiceAutoplayInfo">Когда автовоспроизведение переходит к следующему голосовому или видеосообщению, отправленные вами пропускаются. Пересланные сообщения воспроизводятся как обычно.</string>
-    <string name="VoiceFileSizeInfo">Показывать размер файла рядом с длительностью голосового сообщения, как в Telegram Desktop.</string>
+    <string name="VoiceFileSizeInfo">Показывать размер файла рядом с длительностью голосового сообщения, как в WGram Desktop.</string>
     <string name="BotSkipShareInfo">Молча отклонять запросы мини-приложений на отправку сообщения.</string>
     <string name="BotSkipFullscreenInfo">Не позволять мини-приложениям переходить в полноэкранный режим.</string>
     <string name="DisableParametersFromBotLinksInfo">Убирать start-параметры из ссылок на ботов перед открытием.</string>
     <string name="DisableDefaultInAppBrowserInfo">Открывать ссылки в системном браузере вместо встроенного.</string>
-    <string name="LockPremiumInfo">Скрывать рекламу Telegram Premium и кнопку подписки. Требуется перезапуск.</string>
+    <string name="LockPremiumInfo">Скрывать рекламу WGram Premium и кнопку подписки. Требуется перезапуск.</string>
     <string name="DisableTabletModeInfo">Использовать телефонный режим на планшетах. Приложение перезапустится сразу.</string>
     <string name="VoiceMessageQuality">Качество голосовых сообщений</string>
     <string name="UpdateCheckInterval">Интервал проверки обновлений</string>
@@ -177,7 +177,7 @@
     <string name="formatterDay12HSec">h:mm:ss a</string>
     <string name="CopyWithoutProtocol">Копировать без протокола</string>
     <!--fork settings view-->
-    <string name="ForkSettingsTitle">Настройки MyMod</string>
+    <string name="ForkSettingsTitle">Настройки WGram</string>
     <string name="ForkCheckUpdate">Проверить обновления</string>
     <string name="SquareAvatars">Квадратные аватары</string>
     <string name="AvatarShape">Форма аватара</string>
@@ -213,7 +213,7 @@
     <string name="DisableThumbsInDialogList">Отключить миниатюры в списке диалогов</string>
     <string name="FullRecentStickers">Показать полный список недавних стикеров</string>
     <string name="ShowArchivedStickers">Показать архивированные наборы стикеров</string>
-    <string name="ShowArchivedStickersInfo">Показывать в панели стикеров наборы, архивированные из-за лимита Telegram в 200 наборов. Наборы остаются в архиве и загружаются по мере необходимости.</string>
+    <string name="ShowArchivedStickersInfo">Показывать в панели стикеров наборы, архивированные из-за лимита WGram в 200 наборов. Наборы остаются в архиве и загружаются по мере необходимости.</string>
     <string name="HideSendAs">Скрыть кнопку "Отправить как"</string>
     <string name="ShowNotificationContent">Показать содержимое уведомлений</string>
     <string name="ShowNotificationContentInfo">Когда приложение заблокировано. Может быть причиной утечки конфиденциальности.</string>
@@ -270,7 +270,7 @@
     <string name="StripTrackingOnOpen">Удалять метки при открытии ссылок</string>
     <string name="StripTrackingInfo">Удаляются только известные метки отслеживания. Короткие ссылки не раскрываются.</string>
     <string name="ReplaceLinksOnPaste">Заменять ссылки при вставке и через «Поделиться»</string>
-    <string name="ReplaceLinksOnPasteInfo">Ссылки, вставленные в сообщение, заменяются по правилам ниже. Полезно для сервисов, превью которых Telegram не умеет показывать.</string>
+    <string name="ReplaceLinksOnPasteInfo">Ссылки, вставленные в сообщение, заменяются по правилам ниже. Полезно для сервисов, превью которых WGram не умеет показывать.</string>
     <string name="LinkReplacementRules">Правила замены</string>
     <string name="LinkReplacementRulesInfo">Каждое правило — это регулярное выражение и текст, который заменит совпадение. \$1 вставляет захваченную группу.</string>
     <string name="LinkReplacementAdd">Добавить правило</string>
@@ -281,17 +281,17 @@
     <string name="LinkReplacedOnPaste">Ссылка заменена</string>
 
     <string name="ForkSettingsLock">Блокировка настроек</string>
-    <string name="ForkSettingsLockInfo">Отдельный код из 4 цифр для входа в настройки MyMod. Код защищает только этот экран настроек: очистка данных приложения или установка другой сборки снимут его.</string>
-    <string name="ForkSettingsLockUnlockInfo">Введите код, чтобы открыть настройки MyMod.</string>
+    <string name="ForkSettingsLockInfo">Отдельный код из 4 цифр для входа в настройки WGram. Код защищает только этот экран настроек: очистка данных приложения или установка другой сборки снимут его.</string>
+    <string name="ForkSettingsLockUnlockInfo">Введите код, чтобы открыть настройки WGram.</string>
     <string name="ForkSettingsLockConfirmCurrentCodeInfo">Введите текущий код, чтобы изменить или удалить его.</string>
     <string name="ForkSettingsLockConfirmCodeInfo">Введите код ещё раз для подтверждения.</string>
     <string name="ForkSettingsLockCodesDoNotMatch">Коды не совпадают. Введите новый код.</string>
     <string name="ForkSettingsLockSetCode">Установить код</string>
     <string name="ForkSettingsLockChangeCode">Изменить код</string>
     <string name="ForkSettingsLockRemoveCode">Удалить код</string>
-    <string name="ForkSettingsLockRemoveCodeConfirm">Настройки MyMod будут открываться без кода.</string>
-    <string name="AppName">MyMod</string>
-    <string name="AppNameBeta">MyMod</string>
+    <string name="ForkSettingsLockRemoveCodeConfirm">Настройки WGram будут открываться без кода.</string>
+    <string name="AppName">WGram</string>
+    <string name="AppNameBeta">WGram</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
     <string name="LanguageNameInEnglish">Russian</string>
@@ -317,21 +317,21 @@
     <string name="WrongNumberFormat">Некорректный формат</string>
     <string name="ShortNumberInfo">Указанный номер слишком короткий для региона **%1$s**:\n\n**%2$s**\n\nУбедитесь, что правильно указываете номер. Он должен начинаться с кода страны.</string>
     <string name="EditNumber">Изменить номер</string>
-    <string name="DidNotGetTheCodeInfo">Если Вы не получили звонок или SMS с кодом, проверьте настройки сотовой связи и указанный Вами номер:\n\n**%1$s**\n\nЕсли это не помогло, Вы можете указать другой номер телефона или связаться с командой поддержки Telegram. Чтобы сообщить нам о проблеме и отправить техническую информацию для диагностики, нажмите **Помощь**.</string>
+    <string name="DidNotGetTheCodeInfo">Если Вы не получили звонок или SMS с кодом, проверьте настройки сотовой связи и указанный Вами номер:\n\n**%1$s**\n\nЕсли это не помогло, Вы можете указать другой номер телефона или связаться с командой поддержки WGram. Чтобы сообщить нам о проблеме и отправить техническую информацию для диагностики, нажмите **Помощь**.</string>
     <string name="DidNotGetTheCodeHelpButton">Помощь</string>
     <string name="DidNotGetTheCodeEditNumberButton">Другой номер</string>
     <!--code enter view-->
     <string name="YourCode">Проверка телефона</string>
     <string name="SentSmsCode">Мы отправили SMS с кодом проверки на Ваш телефон **%1$s**.</string>
-    <string name="SentAppCode">Мы отправили код в приложение **Telegram** на другом Вашем устройстве.</string>
-    <string name="SentAppCodeWithPhone">Мы отправили код через **Telegram** на другое устройство, где авторизован %1$s.</string>
-    <string name="SentAppCodeTitle">Проверьте сообщения в Telegram</string>
+    <string name="SentAppCode">Мы отправили код в приложение **WGram** на другом Вашем устройстве.</string>
+    <string name="SentAppCodeWithPhone">Мы отправили код через **WGram** на другое устройство, где авторизован %1$s.</string>
+    <string name="SentAppCodeTitle">Проверьте сообщения в WGram</string>
     <string name="SentFragmentCode">Получите код для %1$s в разделе Anonymous Numbers платформы Fragment.</string>
     <string name="SentSmsCodeTitle">Введите код</string>
     <string name="OpenFragment">Перейти к Fragment</string>
-    <string name="SentCallCode">Наш робот звонит на номер **%1$s**.\n\nОтвечать на звонок не требуется, Telegram автоматически получит код для входа.</string>
+    <string name="SentCallCode">Наш робот звонит на номер **%1$s**.\n\nОтвечать на звонок не требуется, WGram автоматически получит код для входа.</string>
     <string name="SentCallOnly">Мы звоним Вам по номеру **%1$s**, чтобы продиктовать код.</string>
-    <string name="CallText">Telegram позвонит Вам через %1$d:%2$02d</string>
+    <string name="CallText">WGram позвонит Вам через %1$d:%2$02d</string>
     <string name="SmsText">Мы отправим Вам SMS через %1$d:%2$02d</string>
     <string name="Calling">Звоним вам...</string>
     <string name="SendingSms">Отправка SMS...</string>
@@ -342,7 +342,7 @@
     <string name="DidNotGetTheCodeSms">Отправить код через SMS</string>
     <string name="DidNotGetTheCodeFragment">Получить код на платформе Fragment</string>
     <string name="CancelAccountReset">Отмена сброса аккаунта</string>
-    <string name="CancelAccountResetInfo2">Кто-то с доступом к **%1$s** запросил удаление Вашего аккаунта Telegram и сброс пароля двухэтапной аутентификации.\n\nЕсли это были не Вы, введите код из SMS, отправленного на Ваш номер. Вы также можете отменить удаление, *изменив номер телефона*.</string>
+    <string name="CancelAccountResetInfo2">Кто-то с доступом к **%1$s** запросил удаление Вашего аккаунта WGram и сброс пароля двухэтапной аутентификации.\n\nЕсли это были не Вы, введите код из SMS, отправленного на Ваш номер. Вы также можете отменить удаление, *изменив номер телефона*.</string>
     <string name="ResetAccount">Сброс аккаунта</string>
     <string name="ResetAccountInfo">Поскольку аккаунт **%1$s** используется и защищён паролем, в целях безопасности мы удалим его только через неделю.\n\nВы можете передумать и остановить отсчёт в любой момент.</string>
     <string name="ResetAccountStatus">Вы сможете сбросить свой аккаунт через:</string>
@@ -350,7 +350,7 @@
     <string name="CancelLinkExpired">Ссылка неверна или устарела.</string>
     <string name="CancelLinkSuccessTitle">Готово</string>
     <string name="CancelLinkSuccess">Удаление аккаунта %1$s отменено. Это окно можно закрыть.</string>
-    <string name="OtherLoginCode">Ваш код для входа: **%1$s**. Укажите его в приложении Telegram, в котором хотите зайти в свой аккаунт.\n\nНикому не передавайте этот код.</string>
+    <string name="OtherLoginCode">Ваш код для входа: **%1$s**. Укажите его в приложении WGram, в котором хотите зайти в свой аккаунт.\n\nНикому не передавайте этот код.</string>
     <string name="SmsAvailableIn">Вы сможете запросить SMS через %1$d:%2$02d</string>
     <string name="ResendSmsAvailableIn">Вы сможете повторно запросить SMS через %1$d:%2$02d</string>
     <string name="RequestSmsButton">Получить SMS с кодом</string>
@@ -416,7 +416,7 @@
     <string name="PleaseEnterNewSecondPasswordHint">Повторите новый пароль</string>
     <string name="RecoveryEmail">Электронная почта</string>
     <string name="RecoveryEmailTitle">Электронная почта</string>
-    <string name="RecoveryEmailSubtitle">Вы можете задать адрес электронной почты для сброса пароля и восстановления доступа к своему аккаунту в Telegram.</string>
+    <string name="RecoveryEmailSubtitle">Вы можете задать адрес электронной почты для сброса пароля и восстановления доступа к своему аккаунту в WGram.</string>
     <string name="YourEmail">Адрес электронной почты</string>
     <string name="YourNewEmail">Ваш новый адрес</string>
     <string name="YourLoginEmailChangedSuccess">Электронная почта изменена.</string>
@@ -443,7 +443,7 @@
     <string name="CancelPasswordResetNo">НЕТ</string>
     <string name="CancelReset">Отменить сброс</string>
     <string name="CancelEmailQuestionTitle">Прервать установку</string>
-    <string name="TurnPasswordOffPassport">Все данные, сохранённые в Вашем Telegram Passport, будут потеряны.</string>
+    <string name="TurnPasswordOffPassport">Все данные, сохранённые в Вашем WGram Passport, будут потеряны.</string>
     <string name="PasswordHint">Подсказка</string>
     <string name="PasswordHintDescription">Если хотите, укажите подсказку для пароля.</string>
     <string name="PasswordHintPlaceholder">Подсказка</string>
@@ -492,9 +492,9 @@
     <string name="VerificationCode">Код подтверждения</string>
     <string name="EnterCode">Ввести код</string>
     <string name="ResendCodeInfo">На Ваш email отправлен код подтверждения.</string>
-    <string name="EnabledPasswordText">Установлен облачный пароль.\nВам нужно будет вводить его для входа в свой аккаунт в Telegram.</string>
+    <string name="EnabledPasswordText">Установлен облачный пароль.\nВам нужно будет вводить его для входа в свой аккаунт в WGram.</string>
     <string name="AddEmailTitle">Укажите почту для входа</string>
-    <string name="AddEmailSubtitle">Вы будете получать коды для входа в Telegram на адрес электронной почты, а не через SMS. Пожалуйста, введите адрес, к которому у Вас есть доступ.</string>
+    <string name="AddEmailSubtitle">Вы будете получать коды для входа в WGram на адрес электронной почты, а не через SMS. Пожалуйста, введите адрес, к которому у Вас есть доступ.</string>
     <string name="EnterNewEmail">Укажите новый адрес</string>
     <string name="VerificationCodeSubtitle">Проверьте почту %1$s (не забудьте о папке со спамом) и введите код, который получили в письме.</string>
     <string name="CheckYourEmail">Проверьте почту</string>
@@ -503,18 +503,18 @@
     <string name="CheckYourNewEmailSubtitle">Введите код, который пришёл на указанный Вами адрес %1$s.</string>
     <string name="LoginOrSingInWithGoogle">или</string>
     <!--Intro view-->
-    <string name="Page1Title">Telegram</string>
+    <string name="Page1Title">WGram</string>
     <string name="Page2Title">Быстрый</string>
     <string name="Page3Title">Бесплатный</string>
     <string name="Page4Title">Безопасный</string>
     <string name="Page5Title">Мощный</string>
     <string name="Page6Title">Облачный</string>
     <string name="Page1Message">Самый **быстрый** мессенджер в мире.\n**Бесплатный** и **безопасный**.</string>
-    <string name="Page2Message">**Telegram** доставляет сообщения быстрее\nлюбого другого приложения.</string>
-    <string name="Page3Message">**Telegram** предоставляет бесплатное безлимитное облачное хранилище для чатов и медиа.\n</string>
-    <string name="Page4Message">**Telegram** защищает Вашу переписку от злоумышленников.</string>
-    <string name="Page5Message">**Telegram** не ограничивает размер\n Ваших медиафайлов и чатов.</string>
-    <string name="Page6Message">В **Telegram** можно переписываться с любого количества устройств.</string>
+    <string name="Page2Message">**WGram** доставляет сообщения быстрее\nлюбого другого приложения.</string>
+    <string name="Page3Message">**WGram** предоставляет бесплатное безлимитное облачное хранилище для чатов и медиа.\n</string>
+    <string name="Page4Message">**WGram** защищает Вашу переписку от злоумышленников.</string>
+    <string name="Page5Message">**WGram** не ограничивает размер\n Ваших медиафайлов и чатов.</string>
+    <string name="Page6Message">В **WGram** можно переписываться с любого количества устройств.</string>
     <string name="StartMessaging">Начать общение</string>
     <!--date formatters-->
     <string name="formatterBoostExpired">dd MMM yyyy</string>

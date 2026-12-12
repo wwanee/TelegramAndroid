@@ -13157,7 +13157,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         Context context = actionBar.getContext();
         otherItem.removeAllSubItems();
-        otherItem.addSubItem(mod_settings, R.drawable.menu_profile_colors, "MyMod");
+        otherItem.addSubItem(mod_settings, R.drawable.menu_profile_colors, "WGram");
         animatingItem = null;
         otherItem.setOnLongClickListener(null);
 
