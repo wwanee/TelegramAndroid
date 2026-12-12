@@ -1,0 +1,84 @@
+name: Build MyMod APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build and sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.1
+        with:
+          tool-cache: false
+          android: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: nttld/setup-ndk@6a7e9c5494a25c4842ca1011f710300132eacd94 # v1.4.2
+        with:
+          ndk-version: r27c
+          link-to-sdk: true
+      - name: Install native build tools
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'ndk;27.2.12479018' 'build-tools;36.0.0' 'platforms;android-36'
+          sudo apt update
+          sudo apt -y install ninja-build meson nasm gperf pkg-config unzip
+          for crate in TMessagesProj/jni/{rust-bundle,wallet-engine,twidget/rust,twidget/client}; do
+            (cd "$crate" && rustup show active-toolchain && rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android)
+          done
+      - name: Assemble unsigned APK
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          APP_HASH: ${{ secrets.APP_HASH }}
+        run: |
+          {
+            printf '\nDUMMY_CONST=0\norg.gradle.workers.max=1\n'
+            printf 'USER_REPO=%s\nCHECK_UPDATES=0\n' "$GITHUB_REPOSITORY"
+            printf 'APP_ID=%s\nAPP_HASH=%s\n' "${APP_ID:-0}" "${APP_HASH:-0}"
+          } >> gradle.properties
+          ./gradlew :TMessagesProj_App:assembleAfatRelease -PunsignedCiRelease=true
+      - name: Sign APK
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          ALIAS_NAME: ${{ secrets.KEY_ALIAS }}
+          ALIAS_PASS: ${{ secrets.KEY_PASS }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          : "${RELEASE_KEYSTORE_BASE64:?Missing keystore}" "${ALIAS_NAME:?Missing alias}"
+          umask 077
+          keystore="$RUNNER_TEMP/release.keystore"
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          unset RELEASE_KEYSTORE_BASE64
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          mkdir -p out
+          "$tools/zipalign" -f -P 16 4 TMessagesProj_App/build/outputs/apk/afat/release/app.apk out/aligned.apk
+          version=$("$tools/aapt2" dump badging out/aligned.apk | sed -n "s/.* versionName='\([0-9.]*\)'.*/\1/p")
+          echo "version=$version"
+          "$tools/apksigner" sign --ks "$keystore" --ks-key-alias "$ALIAS_NAME" \
+            --ks-pass env:KEYSTORE_PASS --key-pass env:ALIAS_PASS \
+            --v1-signing-enabled true --v2-signing-enabled true \
+            --v3-signing-enabled false --v4-signing-enabled false \
+            --out "out/mymod-$version.apk" out/aligned.apk
+          rm -f "$keystore"
+          "$tools/zipalign" -c -P 16 4 "out/mymod-$version.apk"
+          "$tools/apksigner" verify --print-certs "out/mymod-$version.apk" | head -5
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mymod-apk
+          path: out/mymod-*.apk
+          if-no-files-found: error
+          retention-days: 30
