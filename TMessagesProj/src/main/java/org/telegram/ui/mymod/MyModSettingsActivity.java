@@ -229,7 +229,7 @@ public class MyModSettingsActivity extends Activity {
 
     private void buildFooter(LinearLayout content) {
         TextView footer = new TextView(this);
-        footer.setText("Удалённые сообщения сохраняются, пока приложение запущено. Настройки применяются сразу.");
+        footer.setText("Удалённые собеседником сообщения остаются в истории на этом устройстве. Настройки применяются сразу.");
         footer.setTextColor(0xFF5F5B73);
         footer.setTextSize(12);
         footer.setLineSpacing(dp(2), 1f);
@@ -302,6 +302,9 @@ public class MyModSettingsActivity extends Activity {
         Switch toggle = new Switch(this);
         toggle.setChecked(checked);
         toggle.setText("");
+        toggle.setButtonTintList(new ColorStateList(
+                new int[][]{new int[]{android.R.attr.state_checked}, new int[]{}},
+                new int[]{MyModSettings.ACCENT, 0xFF3A3550}));
         toggle.setOnCheckedChangeListener((buttonView, isChecked) -> listener.onChanged(isChecked));
         row.addView(toggle, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
