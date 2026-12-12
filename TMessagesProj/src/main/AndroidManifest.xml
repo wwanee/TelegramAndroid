@@ -458,6 +458,10 @@
 				  android:taskAffinity="${applicationId}.voip_feedback"
                   android:excludeFromRecents="true"
                 android:theme="@style/Theme.TMessages.TransparentWithAlerts"/>
+        <activity android:name="org.telegram.ui.mymod.MyModSettingsActivity"
+                  android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"
+                  android:exported="false"
+                  android:theme="@style/Theme.TMessages"/>
 
         <receiver
             android:name=".AutoMessageHeardReceiver"

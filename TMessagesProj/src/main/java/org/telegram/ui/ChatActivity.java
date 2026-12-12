@@ -28811,6 +28811,27 @@ public class ChatActivity extends BaseFragment implements
         processDeletedMessages(markAsDeletedMessages, channelId, sent, true);
     }
     private void processDeletedMessages(ArrayList<Integer> markAsDeletedMessages, long channelId, boolean sent, boolean thanos) {
+        if (org.telegram.ui.mymod.MyModSettings.ghostDeleted() && !sent && markAsDeletedMessages != null) {
+            boolean changed = false;
+            for (int a = 0, size = markAsDeletedMessages.size(); a < size; a++) {
+                final Integer mid = markAsDeletedMessages.get(a);
+                MessageObject obj = messagesDict[0].get(mid);
+                if (obj == null && mergeDialogId != 0) {
+                    obj = messagesDict[1].get(mid);
+                }
+                if (obj == null && filteredMessagesDict != null) {
+                    obj = filteredMessagesDict.get(mid);
+                }
+                if (obj != null) {
+                    obj.modDeleted = true;
+                    changed = true;
+                }
+            }
+            if (changed && chatAdapter != null) {
+                chatAdapter.notifyDataSetChanged();
+            }
+            return;
+        }
         ArrayList<Integer> removedIndexes = new ArrayList<>();
         ArrayList<Integer> thanosMessagesIndexes = new ArrayList<>();
         final int currentTime = getConnectionsManager().getCurrentTime();

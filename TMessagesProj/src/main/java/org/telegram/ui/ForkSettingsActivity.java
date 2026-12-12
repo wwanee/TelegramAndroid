@@ -83,6 +83,7 @@ import java.util.ArrayList;
 
 public class ForkSettingsActivity extends BaseFragment {
 
+    public static final int ID_MYMOD = 1000;
     public static final int ID_HIDE_SENSITIVE_DATA = 1;
     public static final int ID_FORCE_BLOCK_SCREENSHOTS = 2;
     public static final int ID_SHOW_NOTIFICATION_CONTENT = 3;
@@ -561,6 +562,9 @@ public class ForkSettingsActivity extends BaseFragment {
     }
 
     private void fillSettings(ArrayList<UItem> items) {
+        items.add(UItem.asHeader("MyMod"));
+        items.add(UItem.asSettingsCell(ID_MYMOD, "Оформление и призрак", "Чёрная тема, звёзды, баннер профиля, удалённые сообщения"));
+        items.add(UItem.asShadow(null));
         items.add(UItem.asHeader(LocaleController.getString(R.string.PrivacySettings)));
         if (!SharedConfig.isUserOwner()) {
             items.add(UItem.asButtonCheck(ID_HIDE_SENSITIVE_DATA, LocaleController.getString(R.string.HideSensitiveData), LocaleController.getString(R.string.ForkRestartRequired))
@@ -842,7 +846,11 @@ public class ForkSettingsActivity extends BaseFragment {
     private void onClick(UItem item, View view, int position, float x, float y) {
         final int id = item.id;
 
-        if (id == ID_HIDE_SENSITIVE_DATA) {
+        if (id == ID_MYMOD) {
+            if (getParentActivity() != null) {
+                getParentActivity().startActivity(new android.content.Intent(getParentActivity(), org.telegram.ui.mymod.MyModSettingsActivity.class));
+            }
+        } else if (id == ID_HIDE_SENSITIVE_DATA) {
             toggle("hideSensitiveData", item, view);
             listView.adapter.update(true);
         } else if (id == ID_HIDE_SENSITIVE_PHONE) {

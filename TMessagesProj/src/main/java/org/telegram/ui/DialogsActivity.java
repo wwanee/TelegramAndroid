@@ -3276,53 +3276,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    private static final Paint modStylePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private static final Path modStylePath = new Path();
-
     private static void drawModChatStyle(Canvas canvas, int width, int height, int listTop) {
-        final int style = MessagesController.getGlobalMainSettings().getInt("mod_chat_style", 0);
-        if (style == 0 || width <= 0 || height <= listTop) {
-            return;
-        }
-        final int save = canvas.save();
-        canvas.clipRect(0, listTop, width, height);
-        if (style == 1) {
-            for (int i = 0; i < 80; i++) {
-                final float x = ((i * 9301 + 49297) % 233280) / 233280f * width;
-                final float y = listTop + ((i * 7919 + 104729) % 233281) / 233281f * (height - listTop);
-                final float r = AndroidUtilities.dp(1.1f) + (i % 3) * AndroidUtilities.dp(0.7f);
-                modStylePaint.setStyle(Paint.Style.FILL);
-                modStylePaint.setColor((60 + (i % 5) * 22) << 24 | 0xFFFFFF);
-                canvas.drawCircle(x, y, r, modStylePaint);
-                if (i % 10 == 0) {
-                    modStylePaint.setStyle(Paint.Style.STROKE);
-                    modStylePaint.setStrokeWidth(AndroidUtilities.dp(1));
-                    canvas.drawCircle(x, y, r * 2.6f, modStylePaint);
-                }
-            }
-        } else if (style == 2) {
-            final float baseY = height - AndroidUtilities.dp(6);
-            for (int i = 0; i < 13; i++) {
-                final float x = (i + 0.5f) / 13f * width;
-                final float treeH = AndroidUtilities.dp(70 + (i * 37) % 60);
-                modStylePaint.setStyle(Paint.Style.FILL);
-                modStylePaint.setColor(0x401B5E20);
-                modStylePath.reset();
-                modStylePath.moveTo(x, baseY - treeH);
-                modStylePath.lineTo(x - treeH * 0.34f, baseY);
-                modStylePath.lineTo(x + treeH * 0.34f, baseY);
-                modStylePath.close();
-                canvas.drawPath(modStylePath, modStylePaint);
-                modStylePaint.setColor(0x30336B2A);
-                modStylePath.reset();
-                modStylePath.moveTo(x, baseY - treeH * 0.72f);
-                modStylePath.lineTo(x - treeH * 0.42f, baseY - treeH * 0.18f);
-                modStylePath.lineTo(x + treeH * 0.42f, baseY - treeH * 0.18f);
-                modStylePath.close();
-                canvas.drawPath(modStylePath, modStylePaint);
-            }
-        }
-        canvas.restoreToCount(save);
+        org.telegram.ui.mymod.MyModStars.draw(canvas, width, listTop, height, 1);
     }
 
     @Override

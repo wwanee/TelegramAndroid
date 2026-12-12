@@ -44,6 +44,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -613,8 +614,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private final static int gift_premium = 38;
     private final static int channel_stories = 39;
     private final static int edit_color = 40;
-    private final static int mod_profile_bg = 90;
-    private final static int mod_chat_style = 91;
+    private final static int mod_settings = 90;
     private final static int edit_profile = 41;
     private final static int copy_link_profile = 42;
     private final static int set_username = 43;
@@ -1681,7 +1681,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     btnColor = Theme.multAlpha(PeerColorActivity.adaptProfileEmojiColor(getThemedColor(Theme.key_actionBarDefault)), .15f);
                 }
             }
-            final int modBgColor = MessagesController.getGlobalMainSettings().getInt("mod_profile_bg_color", 0);
+            final int modBgColor = org.telegram.ui.mymod.MyModSettings.profileColor();
             if (modBgColor != 0) {
                 hasColorById = true;
                 color1 = modBgColor;
@@ -1692,6 +1692,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 actionBarBackgroundColor = modBgColor;
                 emojiColor = Color.WHITE;
                 btnColor = Theme.multAlpha(Color.WHITE, .35f);
+            } else if (org.telegram.ui.mymod.MyModBanner.hasBanner()) {
+                hasColorById = true;
+                color1 = 0xFF0B0916;
+                color2 = 0xFF000000;
+                actionBarBackgroundColor = 0xFF0B0916;
+                emojiColor = Color.WHITE;
+                btnColor = Theme.multAlpha(Color.WHITE, .45f);
             }
             if (!animated) {
                 color1Animated.set(color1, true);
@@ -1873,7 +1880,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (fading) {
                 canvas.restore();
             }
-            drawModBanner(canvas, y1);
+            drawModProfilePhoto(canvas, y1);
+            org.telegram.ui.mymod.MyModStars.draw(canvas, getMeasuredWidth(), 0, y1, 3);
             // below y1 the header of the media is glass: headerFadeView, over the pages. Leaving the media the header
             // grows back from the top while the media are already lower: the screen's background between them
             if (mediaHeaderAnimationProgress > 0 && y1 < v && sharedMediaLayout != null && sharedMediaLayout.isAttachedToWindow()) {
@@ -1895,28 +1903,28 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
         }
 
-        private final Paint modBannerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint modBannerTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint modPhotoScrimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private LinearGradient modPhotoScrim;
+        private int modPhotoScrimHeight;
 
-        private void drawModBanner(Canvas canvas, int y1) {
-            if (y1 < dp(150) || avatarContainer == null) {
+        private void drawModProfilePhoto(Canvas canvas, int y1) {
+            if (y1 <= 0 || capturing || !org.telegram.ui.mymod.MyModBanner.hasBanner()) {
                 return;
             }
-            final float h = dp(32);
-            final float left = dp(16);
-            final float right = getMeasuredWidth() - dp(16);
-            if (right - left < dp(160)) {
-                return;
+            final int width = getMeasuredWidth();
+            final int save = canvas.save();
+            canvas.clipRect(0, 0, width, y1);
+            if (org.telegram.ui.mymod.MyModBanner.draw(canvas, width, y1)) {
+                if (modPhotoScrim == null || modPhotoScrimHeight != y1) {
+                    modPhotoScrim = new LinearGradient(0, 0, 0, y1,
+                            new int[]{0x99000000, 0x5A000000, 0xCC000000},
+                            new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP);
+                    modPhotoScrimHeight = y1;
+                    modPhotoScrimPaint.setShader(modPhotoScrim);
+                }
+                canvas.drawRect(0, 0, width, y1, modPhotoScrimPaint);
             }
-            final float top = y1 - h - dp(12);
-            modBannerPaint.setColor(0x33FFFFFF);
-            canvas.drawRoundRect(left, top, right, top + h, h / 2f, h / 2f, modBannerPaint);
-            modBannerTextPaint.setColor(0xFFFFFFFF);
-            modBannerTextPaint.setTextSize(dp(13));
-            modBannerTextPaint.setTextAlign(Paint.Align.CENTER);
-            modBannerTextPaint.setShadowLayer(dp(2), 0, dp(1), 0x55000000);
-            canvas.drawText("MyMod · кастомная сборка", (left + right) / 2f,
-                    top + h / 2f - (modBannerTextPaint.descent() + modBannerTextPaint.ascent()) / 2f, modBannerTextPaint);
+            canvas.restoreToCount(save);
         }
 
         private final Paint gapPaint = new Paint();
@@ -3041,12 +3049,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (getParentActivity() == null) {
                     return;
                 }
-                if (id == mod_profile_bg) {
-                    showModProfileBackgroundDialog();
-                    return;
-                }
-                if (id == mod_chat_style) {
-                    showModChatStyleDialog();
+                if (id == mod_settings) {
+                    openModSettings();
                     return;
                 }
                 if (id == -1) {
@@ -10522,6 +10526,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onResume() {
         super.onResume();
+        if (topView != null) {
+            topView.refreshModBackground();
+        }
         if (sharedMediaLayout != null) {
             sharedMediaLayout.onResume();
         }
@@ -13137,42 +13144,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return color;
     }
 
-    private void showModProfileBackgroundDialog() {
+    private void openModSettings() {
         if (getParentActivity() == null) {
             return;
         }
-        final int[] colors = {0, 0xFF4A76A8, 0xFF2E7D32, 0xFF7B1FA2, 0xFFC62828, 0xFF00695C, 0xFF37474F, 0xFF8D6E63};
-        final String[] names = {"Авто (цвет профиля)", "Синий", "Зелёный", "Фиолетовый", "Красный", "Бирюзовый", "Графит", "Коричневый"};
-        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
-        builder.setTitle("Фон профиля");
-        builder.setItems(names, (dialog, which) -> {
-            MessagesController.getGlobalMainSettings().edit().putInt("mod_profile_bg_color", colors[which]).apply();
-            if (topView != null) {
-                topView.refreshModBackground();
-            }
-            if (fragmentView != null) {
-                fragmentView.invalidate();
-            }
-        });
-        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-        showDialog(builder.create());
-    }
-
-    private void showModChatStyleDialog() {
-        if (getParentActivity() == null) {
-            return;
-        }
-        final String[] names = {"Выключено", "Звёзды", "Лес"};
-        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
-        builder.setTitle("Стиль чатов");
-        builder.setItems(names, (dialog, which) -> {
-            MessagesController.getGlobalMainSettings().edit().putInt("mod_chat_style", which).apply();
-            if (fragmentView != null) {
-                fragmentView.invalidate();
-            }
-        });
-        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-        showDialog(builder.create());
+        getParentActivity().startActivity(new android.content.Intent(getParentActivity(), org.telegram.ui.mymod.MyModSettingsActivity.class));
     }
 
     private void createActionBarMenu(boolean animated) {
@@ -13181,8 +13157,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         Context context = actionBar.getContext();
         otherItem.removeAllSubItems();
-        otherItem.addSubItem(mod_profile_bg, R.drawable.menu_profile_colors, "Фон профиля");
-        otherItem.addSubItem(mod_chat_style, R.drawable.menu_profile_colors, "Стиль чатов");
+        otherItem.addSubItem(mod_settings, R.drawable.menu_profile_colors, "MyMod");
         animatingItem = null;
         otherItem.setOnLongClickListener(null);
 

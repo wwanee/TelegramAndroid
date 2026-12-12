@@ -3886,6 +3886,15 @@ public class Theme {
 
         ThemeInfo applyingTheme = null;
         SharedPreferences preferences = MessagesController.getGlobalMainSettings();
+        // MyMod: the very first launch starts on the black theme, no questions asked
+        if (!preferences.getBoolean("mymod_theme_init", false)) {
+            preferences.edit()
+                    .putString("theme", "Night")
+                    .putString("nighttheme", "Night")
+                    .putInt("selectedAutoNightType", AUTO_NIGHT_TYPE_NONE)
+                    .putBoolean("mymod_theme_init", true)
+                    .commit();
+        }
         try {
             final ThemeInfo themeDarkBlue = themesDict.get("Dark Blue");
 
@@ -7405,6 +7414,7 @@ public class Theme {
                 FileLog.e(e);
             }
         }
+        org.telegram.ui.mymod.MyModTheme.apply(stringMap);
         return stringMap;
     }
 
