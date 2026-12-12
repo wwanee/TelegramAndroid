@@ -70,11 +70,11 @@ jobs:
           APP_HASH: ${{ secrets.APP_HASH }}
         run: |
           {
-            printf '\nDUMMY_CONST=0\norg.gradle.workers.max=1\n'
+            printf '\nDUMMY_CONST=0\norg.gradle.workers.max=1\norg.gradle.caching=true\n'
             printf 'USER_REPO=%s\nCHECK_UPDATES=0\n' "$GITHUB_REPOSITORY"
             printf 'APP_ID=%s\nAPP_HASH=%s\n' "${APP_ID:-0}" "${APP_HASH:-0}"
           } >> gradle.properties
-          ./gradlew :TMessagesProj_App:assembleAfatRelease -PunsignedCiRelease=true
+          ./gradlew :TMessagesProj_App:assembleAfatRelease -PunsignedCiRelease=true --build-cache
       - name: Save native prebuilts
         if: always() && steps.ncache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
