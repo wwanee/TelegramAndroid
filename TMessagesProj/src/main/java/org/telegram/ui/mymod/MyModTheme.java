@@ -19,6 +19,27 @@ public class MyModTheme {
         return Math.round(Color.red(color) * 0.299f + Color.green(color) * 0.587f + Color.blue(color) * 0.114f);
     }
 
+    private static int lighten(int color, float amount) {
+        return Color.argb(Color.alpha(color),
+                Math.min(255, Math.round(Color.red(color) + (255 - Color.red(color)) * amount)),
+                Math.min(255, Math.round(Color.green(color) + (255 - Color.green(color)) * amount)),
+                Math.min(255, Math.round(Color.blue(color) + (255 - Color.blue(color)) * amount)));
+    }
+
+    private static int darken(int color, float amount) {
+        return Color.argb(Color.alpha(color),
+                Math.round(Color.red(color) * (1f - amount)),
+                Math.round(Color.green(color) * (1f - amount)),
+                Math.round(Color.blue(color) * (1f - amount)));
+    }
+
+    private static int blendWithWhite(int color, float amount) {
+        return Color.argb(Color.alpha(color),
+                Math.round(Color.red(color) + (255 - Color.red(color)) * amount),
+                Math.round(Color.green(color) + (255 - Color.green(color)) * amount),
+                Math.round(Color.blue(color) + (255 - Color.blue(color)) * amount));
+    }
+
     public static void apply(SparseIntArray colors) {
         if (colors == null || !MyModSettings.darkAlways()) {
             return;
@@ -51,33 +72,39 @@ public class MyModTheme {
         colors.put(Theme.key_chat_messagePanelBackground, 0xFF000000);
 
         // bubbles
-        colors.put(Theme.key_chat_inBubble, 0xFF141220);
-        colors.put(Theme.key_chat_inBubbleSelected, 0xFF1C1830);
+        final int bubbleIn = MyModSettings.bubbleInColor();
+        final int bubbleOut = MyModSettings.bubbleOutColor();
+        colors.put(Theme.key_chat_inBubble, bubbleIn);
+        colors.put(Theme.key_chat_inBubbleSelected, lighten(bubbleIn, 0.10f));
         colors.put(Theme.key_chat_inBubbleShadow, 0xFF000000);
-        colors.put(Theme.key_chat_outBubble, 0xFF2A1F5C);
-        colors.put(Theme.key_chat_outBubbleSelected, 0xFF352770);
+        colors.put(Theme.key_chat_outBubble, bubbleOut);
+        colors.put(Theme.key_chat_outBubbleSelected, lighten(bubbleOut, 0.12f));
         colors.put(Theme.key_chat_outBubbleShadow, 0xFF000000);
         colors.put(Theme.key_chat_outBubbleGradient1, 0);
         colors.put(Theme.key_chat_outBubbleGradient2, 0);
         colors.put(Theme.key_chat_outBubbleGradient3, 0);
 
-        // violet accent
-        colors.put(Theme.key_chat_messagePanelSend, MyModSettings.ACCENT);
-        colors.put(Theme.key_chats_actionBackground, MyModSettings.ACCENT);
-        colors.put(Theme.key_chats_actionPressedBackground, MyModSettings.ACCENT_DARK);
-        colors.put(Theme.key_switchTrackBlueChecked, MyModSettings.ACCENT);
-        colors.put(Theme.key_featuredStickers_addButton, MyModSettings.ACCENT);
-        colors.put(Theme.key_featuredStickers_addButtonPressed, MyModSettings.ACCENT_DARK);
-        colors.put(Theme.key_chat_inReplyLine, MyModSettings.ACCENT);
-        colors.put(Theme.key_chat_outReplyLine, MyModSettings.ACCENT);
-        colors.put(Theme.key_chat_inReplyNameText, 0xFFB7AAFF);
-        colors.put(Theme.key_chat_outReplyNameText, 0xFFD6CFFF);
-        colors.put(Theme.key_chats_unreadCounter, MyModSettings.ACCENT);
+        // accent, chosen in the palette editor
+        final int accent = MyModSettings.accentColor();
+        final int accentDark = darken(accent, 0.22f);
+        final int accentSoft = blendWithWhite(accent, 0.55f);
+        final int accentSofter = blendWithWhite(accent, 0.75f);
+        colors.put(Theme.key_chat_messagePanelSend, accent);
+        colors.put(Theme.key_chats_actionBackground, accent);
+        colors.put(Theme.key_chats_actionPressedBackground, accentDark);
+        colors.put(Theme.key_switchTrackBlueChecked, accent);
+        colors.put(Theme.key_featuredStickers_addButton, accent);
+        colors.put(Theme.key_featuredStickers_addButtonPressed, accentDark);
+        colors.put(Theme.key_chat_inReplyLine, accent);
+        colors.put(Theme.key_chat_outReplyLine, accent);
+        colors.put(Theme.key_chat_inReplyNameText, accentSoft);
+        colors.put(Theme.key_chat_outReplyNameText, accentSofter);
+        colors.put(Theme.key_chats_unreadCounter, accent);
         colors.put(Theme.key_chats_unreadCounterMuted, 0xFF4A4658);
-        colors.put(Theme.key_dialogButton, MyModSettings.ACCENT);
-        colors.put(Theme.key_windowBackgroundWhiteBlueText, MyModSettings.ACCENT);
-        colors.put(Theme.key_windowBackgroundWhiteBlueText2, MyModSettings.ACCENT);
-        colors.put(Theme.key_windowBackgroundWhiteBlueText4, MyModSettings.ACCENT);
-        colors.put(Theme.key_windowBackgroundWhiteBlueHeader, MyModSettings.ACCENT);
+        colors.put(Theme.key_dialogButton, accent);
+        colors.put(Theme.key_windowBackgroundWhiteBlueText, accent);
+        colors.put(Theme.key_windowBackgroundWhiteBlueText2, accent);
+        colors.put(Theme.key_windowBackgroundWhiteBlueText4, accent);
+        colors.put(Theme.key_windowBackgroundWhiteBlueHeader, accent);
     }
 }

@@ -1098,7 +1098,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             updateContextViewPosition();
             updateStoriesViewAlpha(storiesAlpha);
             super.dispatchDraw(canvas);
-            drawModChatStyle(canvas, getMeasuredWidth(), getMeasuredHeight(), top + actionBarHeight);
+            drawModChatStyle(canvas, getMeasuredWidth(), getMeasuredHeight(), top + actionBarHeight, viewPages[0].listView != null ? viewPages[0].listView.computeVerticalScrollOffset() : 0);
             drawHeaderShadow(canvas, top + actionBarHeight);
 
             /*if (fragmentContextView != null && fragmentContextView.isCallStyle()) {
@@ -3276,8 +3276,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    private static void drawModChatStyle(Canvas canvas, int width, int height, int listTop) {
-        org.telegram.ui.mymod.MyModStars.draw(canvas, width, listTop, height, 1);
+    private static void drawModChatStyle(Canvas canvas, int width, int height, int listTop, int scrollOffset) {
+        org.telegram.ui.mymod.MyModDecor.draw(canvas, width, listTop, height, 1, scrollOffset);
     }
 
     @Override
@@ -8171,6 +8171,29 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    private void showChatLockPrompt(long dialogId, Runnable onUnlocked) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        final EditText input = new EditText(getParentActivity());
+        input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        input.setHint("PIN");
+        final AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        builder.setTitle("Заблокированный чат");
+        builder.setMessage("Введите PIN, чтобы открыть чат");
+        builder.setView(input);
+        builder.setPositiveButton("Открыть", (dialog, which) -> {
+            if (org.telegram.ui.mymod.MyModLock.checkPin(input.getText().toString().trim())) {
+                org.telegram.ui.mymod.MyModLock.markUnlocked(dialogId);
+                onUnlocked.run();
+            } else {
+                Toast.makeText(getParentActivity(), "Неверный PIN", Toast.LENGTH_SHORT).show();
+            }
+        });
+        builder.setNegativeButton("Отмена", null);
+        showDialog(builder.create());
+    }
+
     private void onItemClick(View view, int position, RecyclerListView.Adapter adapter, float x, float y) {
         if (getParentActivity() == null) {
             return;
@@ -8310,6 +8333,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
 
         if (dialogId == 0) {
+            return;
+        }
+
+        if (!onlySelect && org.telegram.ui.mymod.MyModLock.isLocked(dialogId)
+                && !org.telegram.ui.mymod.MyModLock.isUnlockedThisSession(dialogId)) {
+            showChatLockPrompt(dialogId, () -> onItemClick(view, position, adapter, x, y));
             return;
         }
 

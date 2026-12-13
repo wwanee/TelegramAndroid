@@ -462,6 +462,10 @@
                   android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"
                   android:exported="false"
                   android:theme="@style/Theme.TMessages"/>
+        <activity android:name="org.telegram.ui.mymod.MyModStatsActivity"
+                  android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"
+                  android:exported="false"
+                  android:theme="@style/Theme.TMessages"/>
 
         <receiver
             android:name=".AutoMessageHeardReceiver"

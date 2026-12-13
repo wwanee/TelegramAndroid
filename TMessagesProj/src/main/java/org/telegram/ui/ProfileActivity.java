@@ -412,6 +412,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private ProfileBalanceView balanceView;
     private AnimatedStatusView animatedStatusView;
     private AvatarImageView avatarImage;
+    private org.telegram.ui.mymod.MyModRingView modRingView;
     private View avatarOverlay;
     private AnimatorSet avatarAnimation;
     private RadialProgressView avatarProgressView;
@@ -615,6 +616,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private final static int channel_stories = 39;
     private final static int edit_color = 40;
     private final static int mod_settings = 90;
+    private final static int mod_snooze_1h = 91;
+    private final static int mod_snooze_8h = 92;
+    private final static int mod_snooze_morning = 93;
+    private final static int mod_snooze_off = 94;
+    private final static int mod_lock_chat = 95;
     private final static int edit_profile = 41;
     private final static int copy_link_profile = 42;
     private final static int set_username = 43;
@@ -1881,7 +1887,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 canvas.restore();
             }
             drawModProfilePhoto(canvas, y1);
-            org.telegram.ui.mymod.MyModStars.draw(canvas, getMeasuredWidth(), 0, y1, 3);
+            org.telegram.ui.mymod.MyModPatterns.draw(canvas, getMeasuredWidth(), y1, 3);
             // below y1 the header of the media is glass: headerFadeView, over the pages. Leaving the media the header
             // grows back from the top while the media are already lower: the screen's background between them
             if (mediaHeaderAnimationProgress > 0 && y1 < v && sharedMediaLayout != null && sharedMediaLayout.isAttachedToWindow()) {
@@ -3051,6 +3057,50 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (id == mod_settings) {
                     openModSettings();
+                    return;
+                }
+                if (id == mod_snooze_1h) {
+                    NotificationsController.getInstance(currentAccount).setDialogNotificationsSettings(dialogId, 0, NotificationsController.SETTING_MUTE_HOUR);
+                    Toast.makeText(getParentActivity(), "Уведомления отложены на час", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (id == mod_snooze_8h) {
+                    NotificationsController.getInstance(currentAccount).setDialogNotificationsSettings(dialogId, 0, NotificationsController.SETTING_MUTE_8_HOURS);
+                    Toast.makeText(getParentActivity(), "Уведомления отложены на 8 часов", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (id == mod_snooze_morning) {
+                    final java.util.Calendar morning = java.util.Calendar.getInstance();
+                    morning.set(java.util.Calendar.HOUR_OF_DAY, 9);
+                    morning.set(java.util.Calendar.MINUTE, 0);
+                    morning.set(java.util.Calendar.SECOND, 0);
+                    morning.set(java.util.Calendar.MILLISECOND, 0);
+                    if (morning.getTimeInMillis() <= System.currentTimeMillis()) {
+                        morning.add(java.util.Calendar.DAY_OF_YEAR, 1);
+                    }
+                    final int until = (int) (morning.getTimeInMillis() / 1000L);
+                    final android.content.SharedPreferences prefs = AccountInstance.getInstance(currentAccount).getNotificationsSettings();
+                    final String key = NotificationsController.getSharedPrefKey(dialogId, 0);
+                    prefs.edit().putInt("notify2_" + key, 3).putInt("notifyuntil_" + key, until).commit();
+                    NotificationsController.getInstance(currentAccount).updateServerNotificationsSettings(dialogId, 0);
+                    Toast.makeText(getParentActivity(), "Уведомления отложены до утра", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (id == mod_snooze_off) {
+                    NotificationsController.getInstance(currentAccount).setDialogNotificationsSettings(dialogId, 0, NotificationsController.SETTING_MUTE_UNMUTE);
+                    Toast.makeText(getParentActivity(), "Отложенные уведомления сняты", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (id == mod_lock_chat) {
+                    if (org.telegram.ui.mymod.MyModLock.isLocked(dialogId)) {
+                        org.telegram.ui.mymod.MyModLock.setLocked(dialogId, false);
+                        Toast.makeText(getParentActivity(), "Блокировка снята", Toast.LENGTH_SHORT).show();
+                    } else if (!org.telegram.ui.mymod.MyModLock.hasPin()) {
+                        Toast.makeText(getParentActivity(), "Сначала задайте PIN в настройках WGram", Toast.LENGTH_SHORT).show();
+                    } else {
+                        org.telegram.ui.mymod.MyModLock.setLocked(dialogId, true);
+                        Toast.makeText(getParentActivity(), "Чат заблокирован", Toast.LENGTH_SHORT).show();
+                    }
                     return;
                 }
                 if (id == -1) {
@@ -5891,6 +5941,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         avatarImage.setPivotX(0);
         avatarImage.setPivotY(0);
         avatarContainer.addView(avatarImage, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+        modRingView = new org.telegram.ui.mymod.MyModRingView(context, getSmallAvatarRoundRadius() >= dp(50));
+        avatarContainer.addView(modRingView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         avatarImage.setOnClickListener(v -> {
             if (avatarBig != null) {
                 return;
@@ -13158,6 +13210,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         Context context = actionBar.getContext();
         otherItem.removeAllSubItems();
         otherItem.addSubItem(mod_settings, R.drawable.menu_profile_colors, "WGram");
+        if (dialogId != 0 && !isSettings()) {
+            otherItem.addSubItem(mod_snooze_1h, R.drawable.msg_mute_1h, "Отложить на 1 час");
+            otherItem.addSubItem(mod_snooze_8h, R.drawable.msg_mute_period, "Отложить на 8 часов");
+            otherItem.addSubItem(mod_snooze_morning, R.drawable.msg_notifications, "До утра");
+            otherItem.addSubItem(mod_snooze_off, R.drawable.msg_notifications, "Снять отложенное");
+            otherItem.addSubItem(mod_lock_chat, R.drawable.menu_unlock,
+                    org.telegram.ui.mymod.MyModLock.isLocked(dialogId) ? "Снять блокировку" : "Заблокировать чат");
+        }
         animatingItem = null;
         otherItem.setOnLongClickListener(null);
 
@@ -14169,8 +14229,26 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 VIEW_TYPE_TEXT_DETAIL_MULTILINE_2 = 30,
                 VIEW_TYPE_EMPTY2 = 31,
                 VIEW_TYPE_TEXT2 = 32,
-                VIEW_TYPE_LINKED_COMMUNITY = 33
+                VIEW_TYPE_LINKED_COMMUNITY = 33,
+                VIEW_TYPE_MYMOD_BIO = 34
                         ;
+
+        private class BioStickerHolder {
+            AboutLinkCell cell;
+            BioStickerView sticker;
+        }
+
+        private class BioStickerView extends View {
+            BioStickerView(Context context) {
+                super(context);
+            }
+
+            @Override
+            protected void onDraw(Canvas canvas) {
+                final int pad = dp(10);
+                org.telegram.ui.mymod.MyModSticker.draw(canvas, pad, pad, getWidth() - pad, getHeight() - pad);
+            }
+        }
 
         private Context mContext;
 
@@ -14205,6 +14283,43 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     final TextView textView = new TextView2(mContext);
                     view = textView;
                     break;
+                case VIEW_TYPE_MYMOD_BIO: {
+                    final FrameLayout bioWrapper = new FrameLayout(mContext);
+                    final LinearLayout bioRowLayout = new LinearLayout(mContext);
+                    bioRowLayout.setOrientation(LinearLayout.HORIZONTAL);
+                    bioWrapper.addView(bioRowLayout, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                    final AboutLinkCell bioCell = new AboutLinkCell(mContext, ProfileActivity.this, resourcesProvider) {
+                        @Override
+                        protected void didPressUrl(String url, Browser.Progress progress) {
+                            openUrl(url, progress);
+                        }
+
+                        @Override
+                        protected void didResizeEnd() {
+                            layoutManager.mIgnoreTopPadding = false;
+                        }
+
+                        @Override
+                        protected void didResizeStart() {
+                            layoutManager.mIgnoreTopPadding = true;
+                        }
+
+                        @Override
+                        protected int processColor(int color) {
+                            return dontApplyPeerColor(color, false);
+                        }
+                    };
+                    aboutLinkCell = bioCell;
+                    bioRowLayout.addView(bioCell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                    final BioStickerView bioSticker = new BioStickerView(mContext);
+                    bioRowLayout.addView(bioSticker, new LinearLayout.LayoutParams(0, dp(140), 1f));
+                    final BioStickerHolder bioHolder = new BioStickerHolder();
+                    bioHolder.cell = bioCell;
+                    bioHolder.sticker = bioSticker;
+                    bioWrapper.setTag(bioHolder);
+                    view = bioWrapper;
+                    break;
+                }
                 case VIEW_TYPE_ABOUT_LINK: {
                     view = aboutLinkCell = new AboutLinkCell(mContext, ProfileActivity.this, resourcesProvider) {
                         @Override
@@ -14713,6 +14828,22 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     detailCell.textView.setLoading(loadingSpan);
                     detailCell.valueTextView.setLoading(loadingSpan);
                     break;
+                case VIEW_TYPE_MYMOD_BIO: {
+                    final BioStickerHolder bioHolder = (BioStickerHolder) holder.itemView.getTag();
+                    final AboutLinkCell bioCell = bioHolder.cell;
+                    String value;
+                    if (userInfo == null || !TextUtils.isEmpty(userInfo.about)) {
+                        value = userInfo == null ? LocaleController.getString(R.string.Loading) : userInfo.about;
+                        bioCell.setTextAndValue(value, LocaleController.getString(R.string.UserBio), getUserConfig().isPremium());
+                        currentBio = userInfo != null ? userInfo.about : null;
+                    } else {
+                        bioCell.setTextAndValue(LocaleController.getString(R.string.UserBio), LocaleController.getString(R.string.UserBioDetail), false);
+                        currentBio = null;
+                    }
+                    bioCell.setMoreButtonDisabled(true);
+                    bioHolder.sticker.invalidate();
+                    break;
+                }
                 case VIEW_TYPE_ABOUT_LINK:
                     AboutLinkCell aboutLinkCell = (AboutLinkCell) holder.itemView;
                     if (position == userInfoRow) {
@@ -15429,6 +15560,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE;
             } else if (position == noteRow) {
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE_2;
+            } else if (position == bioRow && org.telegram.ui.mymod.MyModSettings.hasProfileSticker()) {
+                return VIEW_TYPE_MYMOD_BIO;
             } else if (position == userInfoRow || position == channelInfoRow || position == bioRow) {
                 return VIEW_TYPE_ABOUT_LINK;
             } else if (position == settingsTimerRow || position == settingsKeyRow || position == reportRow || position == reportReactionRow || position == deleteReactionRow ||

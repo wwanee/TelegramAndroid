@@ -9559,6 +9559,9 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean sendTyping(long dialogId, long threadMsgId, int action, String emojicon, int classGuid) {
+        if (org.telegram.ui.mymod.MyModSettings.ghostTyping()) {
+            return false;
+        }
         if (action < 0 || action >= sendingTypings.length || dialogId == 0) {
             return false;
         }
@@ -13000,6 +13003,10 @@ public class MessagesController extends BaseController implements NotificationCe
             monoForumPeerId = 0;
         }
 
+        if (org.telegram.ui.mymod.MyModSettings.ghostRead()) {
+            // the chat is marked read locally, but the server never hears about it
+            createReadTask = false;
+        }
         if (createReadTask) {
             Utilities.stageQueue.postRunnable(() -> {
                 ReadTask currentReadTask;

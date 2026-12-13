@@ -19923,6 +19923,9 @@ public class ChatActivity extends BaseFragment implements
                 float s = 0.8f + 0.2f * switchingFromTopicsProgress;
                 canvas.scale(s, s, getMeasuredWidth() / 2f, getMeasuredHeight() / 2f);
             }
+            final int modScroll = chatListView != null ? chatListView.computeVerticalScrollOffset() : 0;
+            org.telegram.ui.mymod.MyModChatBg.draw(canvas, getMeasuredWidth(), getMeasuredHeight(), modScroll);
+            org.telegram.ui.mymod.MyModDecor.draw(canvas, getMeasuredWidth(), 0, getMeasuredHeight(), 2, modScroll);
             super.dispatchDraw(canvas);
             //if (fragmentContextView != null && fragmentContextView.isCallStyle()) {
             //    float alpha = (blurredView != null && blurredView.getVisibility() == View.VISIBLE) ? 1f - blurredView.getAlpha() : 1f;
