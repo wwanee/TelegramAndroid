@@ -47,6 +47,7 @@ jobs:
           scripts=$(cat TMessagesProj/jni/prepare.py TMessagesProj/jni/prebuild/*.sh | sha1sum | cut -d' ' -f1)
           echo "key=native-${sub}-${scripts}" >> "$GITHUB_OUTPUT"
       - name: Restore native prebuilts
+        id: ncache
         uses: actions/cache@v4
         with:
           path: |
@@ -74,6 +75,15 @@ jobs:
             printf 'APP_ID=%s\nAPP_HASH=%s\n' "${APP_ID:-0}" "${APP_HASH:-0}"
           } >> gradle.properties
           ./gradlew :TMessagesProj_App:assembleAfatRelease -PunsignedCiRelease=true
+      - name: Save native prebuilts
+        if: always() && steps.ncache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            TMessagesProj/jni/prebuild/lib
+            TMessagesProj/jni/prebuild/include
+            TMessagesProj/jni/cache_keys
+          key: ${{ steps.nkey.outputs.key }}
       - name: Sign APK
         env:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
