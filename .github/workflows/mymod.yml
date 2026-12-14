@@ -94,7 +94,7 @@ jobs:
           retention-days: 14
       - name: Sign APK
         env:
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           ALIAS_NAME: ${{ secrets.KEY_ALIAS }}
           ALIAS_PASS: ${{ secrets.KEY_PASS }}
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
