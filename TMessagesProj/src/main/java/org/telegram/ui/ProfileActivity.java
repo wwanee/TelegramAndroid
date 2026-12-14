@@ -615,6 +615,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private final static int channel_stories = 39;
     private final static int edit_color = 40;
     private final static int mod_profile_bg = 90;
+    private final static int mod_chat_style = 91;
     private final static int edit_profile = 41;
     private final static int copy_link_profile = 42;
     private final static int set_username = 43;
@@ -3040,6 +3041,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (id == mod_profile_bg) {
                     showModProfileBackgroundDialog();
+                    return;
+                }
+                if (id == mod_chat_style) {
+                    showModChatStyleDialog();
                     return;
                 }
                 if (id == -1) {
@@ -13151,6 +13156,23 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         showDialog(builder.create());
     }
 
+    private void showModChatStyleDialog() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        final String[] names = {"Выключено", "Звёзды", "Лес"};
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
+        builder.setTitle("Стиль чатов");
+        builder.setItems(names, (dialog, which) -> {
+            MessagesController.getGlobalMainSettings().edit().putInt("mod_chat_style", which).apply();
+            if (fragmentView != null) {
+                fragmentView.invalidate();
+            }
+        });
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        showDialog(builder.create());
+    }
+
     private void createActionBarMenu(boolean animated) {
         if (actionBar == null || otherItem == null) {
             return;
@@ -13158,6 +13180,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         Context context = actionBar.getContext();
         otherItem.removeAllSubItems();
         otherItem.addSubItem(mod_profile_bg, R.drawable.menu_profile_colors, "Фон профиля");
+        otherItem.addSubItem(mod_chat_style, R.drawable.menu_profile_colors, "Стиль чатов");
         animatingItem = null;
         otherItem.setOnLongClickListener(null);
 
