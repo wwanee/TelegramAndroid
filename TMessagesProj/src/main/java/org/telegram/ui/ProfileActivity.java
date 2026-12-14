@@ -43,6 +43,7 @@ import android.database.DataSetObserver;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorUtils;
 import android.graphics.ColorFilter;
 import android.graphics.Matrix;
 import android.graphics.Paint;
@@ -613,6 +614,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private final static int gift_premium = 38;
     private final static int channel_stories = 39;
     private final static int edit_color = 40;
+    private final static int mod_profile_bg = 90;
     private final static int edit_profile = 41;
     private final static int copy_link_profile = 42;
     private final static int set_username = 43;
@@ -1652,6 +1654,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         private final Paint backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         public void setBackgroundColorId(MessagesController.PeerColor peerColor, boolean animated) {
+            lastPeerColor = peerColor;
             if (peerColor != null) {
                 hasColorById = true;
                 color1 = peerColor.getBgColor1(Theme.isCurrentThemeDark());
@@ -1678,12 +1681,28 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     btnColor = Theme.multAlpha(PeerColorActivity.adaptProfileEmojiColor(getThemedColor(Theme.key_actionBarDefault)), .15f);
                 }
             }
+            final int modBgColor = MessagesController.getGlobalMainSettings().getInt("mod_profile_bg_color", 0);
+            if (modBgColor != 0) {
+                hasColorById = true;
+                color1 = modBgColor;
+                color2 = ColorUtils.blendARGB(modBgColor, Color.BLACK, 0.35f);
+                actionBarBackgroundColor = modBgColor;
+                emojiColor = Color.WHITE;
+                btnColor = Theme.multAlpha(Color.WHITE, .35f);
+            }
             if (!animated) {
                 color1Animated.set(color1, true);
                 color2Animated.set(color2, true);
             }
             invalidate();
             updateContentLight(animated);
+        }
+
+        private MessagesController.PeerColor lastPeerColor;
+
+        public void refreshModBackground() {
+            setBackgroundColorId(lastPeerColor, false);
+            invalidate();
         }
 
         private int emojiColor;
@@ -1851,6 +1870,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (fading) {
                 canvas.restore();
             }
+            drawModBanner(canvas, y1);
             // below y1 the header of the media is glass: headerFadeView, over the pages. Leaving the media the header
             // grows back from the top while the media are already lower: the screen's background between them
             if (mediaHeaderAnimationProgress > 0 && y1 < v && sharedMediaLayout != null && sharedMediaLayout.isAttachedToWindow()) {
@@ -1870,6 +1890,30 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     }
                 }
             }
+        }
+
+        private final Paint modBannerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint modBannerTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        private void drawModBanner(Canvas canvas, int y1) {
+            if (y1 < dp(150) || avatarContainer == null) {
+                return;
+            }
+            final float h = dp(32);
+            final float left = dp(16);
+            final float right = getMeasuredWidth() - dp(16);
+            if (right - left < dp(160)) {
+                return;
+            }
+            final float top = y1 - h - dp(12);
+            modBannerPaint.setColor(0x33FFFFFF);
+            canvas.drawRoundRect(left, top, right, top + h, h / 2f, h / 2f, modBannerPaint);
+            modBannerTextPaint.setColor(0xFFFFFFFF);
+            modBannerTextPaint.setTextSize(dp(13));
+            modBannerTextPaint.setTextAlign(Paint.Align.CENTER);
+            modBannerTextPaint.setShadowLayer(dp(2), 0, dp(1), 0x55000000);
+            canvas.drawText("MyMod · кастомная сборка", (left + right) / 2f,
+                    top + h / 2f - (modBannerTextPaint.descent() + modBannerTextPaint.ascent()) / 2f, modBannerTextPaint);
         }
 
         private final Paint gapPaint = new Paint();
@@ -2992,6 +3036,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             @Override
             public void onItemClick(final int id) {
                 if (getParentActivity() == null) {
+                    return;
+                }
+                if (id == mod_profile_bg) {
+                    showModProfileBackgroundDialog();
                     return;
                 }
                 if (id == -1) {
@@ -13082,12 +13130,34 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return color;
     }
 
+    private void showModProfileBackgroundDialog() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        final int[] colors = {0, 0xFF4A76A8, 0xFF2E7D32, 0xFF7B1FA2, 0xFFC62828, 0xFF00695C, 0xFF37474F, 0xFF8D6E63};
+        final String[] names = {"Авто (цвет профиля)", "Синий", "Зелёный", "Фиолетовый", "Красный", "Бирюзовый", "Графит", "Коричневый"};
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
+        builder.setTitle("Фон профиля");
+        builder.setItems(names, (dialog, which) -> {
+            MessagesController.getGlobalMainSettings().edit().putInt("mod_profile_bg_color", colors[which]).apply();
+            if (topView != null) {
+                topView.refreshModBackground();
+            }
+            if (fragmentView != null) {
+                fragmentView.invalidate();
+            }
+        });
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        showDialog(builder.create());
+    }
+
     private void createActionBarMenu(boolean animated) {
         if (actionBar == null || otherItem == null) {
             return;
         }
         Context context = actionBar.getContext();
         otherItem.removeAllSubItems();
+        otherItem.addSubItem(mod_profile_bg, R.drawable.menu_profile_colors, "Фон профиля");
         animatingItem = null;
         otherItem.setOnLongClickListener(null);
 
