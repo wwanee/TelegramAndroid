@@ -43,7 +43,6 @@ import android.database.DataSetObserver;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorUtils;
 import android.graphics.ColorFilter;
 import android.graphics.Matrix;
 import android.graphics.Paint;
@@ -1686,7 +1685,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (modBgColor != 0) {
                 hasColorById = true;
                 color1 = modBgColor;
-                color2 = ColorUtils.blendARGB(modBgColor, Color.BLACK, 0.35f);
+                color2 = Color.rgb(
+                        (int) (Color.red(modBgColor) * 0.65f),
+                        (int) (Color.green(modBgColor) * 0.65f),
+                        (int) (Color.blue(modBgColor) * 0.65f));
                 actionBarBackgroundColor = modBgColor;
                 emojiColor = Color.WHITE;
                 btnColor = Theme.multAlpha(Color.WHITE, .35f);
