@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!--FORK CLIENT-->
+    <!--MyMod-->
     <string name="ForkSettingsLock">Instellingenvergrendeling</string>
     <string name="ForkSettingsLockChangeCode">Code wijzigen</string>
     <string name="ForkSettingsLockCodesDoNotMatch">De codes komen niet overeen. Voer een nieuwe code in.</string>
@@ -290,8 +290,8 @@
     <string name="LinkReplacementInvalid">Ongeldige expressie</string>
     <string name="LinkReplacedOnPaste">Link vervangen</string>
 
-    <string name="AppName">Fork Client</string>
-    <string name="AppNameBeta">Fork Client</string>
+    <string name="AppName">MyMod</string>
+    <string name="AppNameBeta">MyMod</string>
     <string name="LanguageName">Nederlands</string>
     <string name="English">Engels</string>
     <string name="LanguageNameInEnglish">Dutch</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!--FORK CLIENT-->
+    <!--MyMod-->
     <string name="ForkSettingsLock">설정 잠금</string>
     <string name="ForkSettingsLockChangeCode">코드 변경</string>
     <string name="ForkSettingsLockCodesDoNotMatch">코드가 일치하지 않습니다. 새 코드를 입력하세요.</string>
@@ -290,8 +290,8 @@
     <string name="LinkReplacementInvalid">잘못된 표현식</string>
     <string name="LinkReplacedOnPaste">링크가 바뀌었습니다</string>
 
-    <string name="AppName">Fork Client</string>
-    <string name="AppNameBeta">Fork Client</string>
+    <string name="AppName">MyMod</string>
+    <string name="AppNameBeta">MyMod</string>
     <string name="LanguageName">한국어</string>
     <string name="English">영어</string>
     <string name="LanguageNameInEnglish">한국어</string>
