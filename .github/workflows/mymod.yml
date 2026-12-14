@@ -84,6 +84,14 @@ jobs:
             TMessagesProj/jni/prebuild/include
             TMessagesProj/jni/cache_keys
           key: ${{ steps.nkey.outputs.key }}
+      - name: Upload unsigned APK
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mymod-unsigned
+          path: TMessagesProj_App/build/outputs/apk/afat/release/app.apk
+          if-no-files-found: warn
+          retention-days: 14
       - name: Sign APK
         env:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
@@ -91,6 +99,7 @@ jobs:
           ALIAS_PASS: ${{ secrets.KEY_PASS }}
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
         run: |
+          echo "keystore b64 length: ${#RELEASE_KEYSTORE_BASE64}"
           : "${RELEASE_KEYSTORE_BASE64:?Missing keystore}" "${ALIAS_NAME:?Missing alias}"
           umask 077
           keystore="$RUNNER_TEMP/release.keystore"
